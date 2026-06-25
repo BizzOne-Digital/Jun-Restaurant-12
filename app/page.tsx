@@ -5,6 +5,8 @@ import Link from "next/link";
 import { connectDB } from "@/lib/mongodb";
 import MenuItem from "@/models/MenuItem";
 
+export const dynamic = "force-dynamic";
+
 async function getCategories(): Promise<string[]> {
   try {
     await connectDB();

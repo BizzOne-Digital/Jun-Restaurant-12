@@ -10,6 +10,7 @@ interface MenuItem {
   description: string;
   price: number;
   category: string;
+  image?: string;
 }
 
 interface Props {
@@ -140,6 +141,7 @@ export default function MenuPageClient({ items }: Props) {
                     description={item.description}
                     price={item.price}
                     category={item.category}
+                    image={item.image}
                   />
                 ))}
               </div>

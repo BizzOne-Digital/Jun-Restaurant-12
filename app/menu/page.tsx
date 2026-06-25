@@ -3,7 +3,10 @@ import Footer from "@/components/Footer";
 import MenuPageClient from "./MenuPageClient";
 import { connectDB } from "@/lib/mongodb";
 import MenuItem from "@/models/MenuItem";
+import { getMenuItemImage } from "@/lib/menuImages";
 import { Suspense } from "react";
+
+export const dynamic = "force-dynamic";
 
 async function getMenuItems() {
   try {
@@ -17,6 +20,7 @@ async function getMenuItems() {
       description: item.description,
       price: item.price,
       category: item.category,
+      image: getMenuItemImage(item.name),
     }));
   } catch {
     return [];

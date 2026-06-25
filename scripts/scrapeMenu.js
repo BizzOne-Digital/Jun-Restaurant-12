@@ -27,6 +27,8 @@ MenuItemSchema.index({ name: 1, category: 1 }, { unique: true });
 const MenuItem =
   mongoose.models.MenuItem || mongoose.model("MenuItem", MenuItemSchema);
 
+const { getMenuItemImage } = require("./menuImages");
+
 const MENU = [
   // ─── Appetizers ───────────────────────────────────────────────
   { category: "Appetizers", name: "A1. Vegetarian Spring Roll (1 pc)", description: "", price: 3.00 },
@@ -261,7 +263,7 @@ async function run() {
         description: item.description || "",
         price: item.price,
         category: item.category,
-        image: "",
+        image: getMenuItemImage(item.name),
         isAvailable: true,
       });
       added++;
